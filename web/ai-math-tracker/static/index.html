@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathAI · 每日 AI 数学进展动态追踪</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="live-dot" title="每日定时自动采集已启用"></span>
+        <span>MathAI · 每日追踪</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="主导航">
+        <button class="nav-pill active" data-view="feed">今日动态与突破</button>
+        <button class="nav-pill" data-view="compare">OpenAI × Anthropic</button>
+        <button class="nav-pill" data-view="benchmarks">基准演进</button>
+        <button class="nav-pill" data-view="sources">采集源与监控</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn btn-primary" id="btn-refresh">立即采集</button>
+        <button class="btn" id="btn-theme" title="切换深浅色主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Primary Spotlight -->
+    <section class="spotlight">
+      <div>
+        <div class="spotlight-kicker">AI FOR MATHEMATICS · LIVE TRACKER</div>
+        <h1>AI 数学前沿进展与每日动态</h1>
+        <p>聚焦 OpenAI 与 Anthropic 的数学突破、Lean 4 形式化证明与开放猜想攻关；内置每日定时自动检索与超时保护机制。</p>
+      </div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </section>
+
+    <!-- View 1: Primary Feed + Secondary Sidebar -->
+    <section id="view-feed" class="view-panel active">
+      <div class="main-grid">
+        <!-- Primary 70% Column -->
+        <div>
+          <div class="filter-bar">
+            <div class="seg-tabs" id="feed-mode-tabs">
+              <button class="seg-btn active" data-mode="all">全部动态</button>
+              <button class="seg-btn" data-mode="auto">每日自动采集</button>
+              <button class="seg-btn" data-mode="curated">核心里程碑</button>
+            </div>
+            <div class="search-group">
+              <input class="input" type="search" id="search-input" placeholder="搜索模型、定理、Lean 或关键词..." />
+              <select class="select" id="org-select">
+                <option value="all">全部机构</option>
+                <option value="OpenAI">OpenAI</option>
+                <option value="Anthropic">Anthropic</option>
+                <option value="Other">其他 / 社区</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="feed-list" id="feed-list">
+            <div class="feed-card">正在加载最新 AI for Math 动态...</div>
+          </div>
+        </div>
+
+        <!-- Secondary 30% Sidebar -->
+        <aside class="sidebar">
+          <div class="side-card">
+            <div class="side-title">
+              <span>定时自动采集状态</span>
+              <span class="badge b-verified" id="sched-badge">运行中</span>
+            </div>
+            <div id="sched-details"></div>
+            <button class="btn" id="btn-refresh-side" style="width:100%;justify-content:center;margin-top:12px;">
+              手动触发超时保护采集
+            </button>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title">
+              <span>OpenAI vs Anthropic 速览</span>
+              <button class="link-btn" onclick="switchView('benchmarks')">详情 →</button>
+            </div>
+            <div id="side-bars"></div>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title"><span>快捷主题筛选</span></div>
+            <div class="tag-cloud" id="tag-cloud"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- View 2: OpenAI vs Anthropic -->
+    <section id="view-compare" class="view-panel">
+      <div class="surface-card">
+        <div class="section-head">
+          <h2>OpenAI × Anthropic 数学路线十维对比</h2>
+          <p>从旗舰模型、技术范式、四大基准、代表性开放猜想到 Lean 4 形式化与学术争议的清晰对照。</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">维度</th>
+                <th style="width:29%;color:var(--openai);">OpenAI</th>
+                <th style="width:29%;color:var(--anthropic);">Anthropic</th>
+                <th style="width:26%;">核心差异</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="section-head">
+          <h2>著名开放猜想攻关核查榜</h2>
+          <p>严格区分“已独立 Lean 认证”“直接可验反例”“评审中”与“待验证声明”。</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>问题 / 猜想</th>
+                <th>机构与模型</th>
+                <th>日期</th>
+                <th>核查状态</th>
+                <th>关键细节</th>
+              </tr>
+            </thead>
+            <tbody id="conjecture-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Benchmarks -->
+    <section id="view-benchmarks" class="view-panel">
+      <div class="surface-card">
+        <div class="section-head">
+          <h2>FrontierMath Tiers 1–3 演进曲线（2024.06 – 2026.11）</h2>
+          <p>蓝色为 OpenAI，橙色为 Anthropic；虚线标示 2026 年 6 月 Epoch AI v2 修正节点。</p>
+        </div>
+        <div id="chart-svg-wrap" style="width:100%;overflow-x:auto;"></div>
+      </div>
+
+      <div class="surface-card">
+        <div class="section-head">
+          <h2>三大 FrontierMath 基准综合榜（%）</h2>
+          <p>对比“已知答案高难研究题（已饱和）”与“68 道真开放 Erdős 题（需完整 Lean 证明）”的真实差距。</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>模型</th>
+                <th>机构</th>
+                <th>FM Tiers 1–3</th>
+                <th>FM Tier 4</th>
+                <th>FM Erdős (68开放题)</th>
+                <th>评测月份</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 4: Sources & Timeout Monitor -->
+    <section id="view-sources" class="view-panel">
+      <div class="surface-card">
+        <div class="section-head">
+          <h2>每日自动采集源健康监控与超时保护日志</h2>
+          <p>每个数据源均强制施加单请求 6 秒超时阈值，超时或不可达页面自动降级跳过，绝不阻塞主流程。</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>数据源</th>
+                <th>本次状态</th>
+                <th>响应耗时</th>
+                <th>抓取条数</th>
+                <th>说明</th>
+                <th>实时服务端探测</th>
+              </tr>
+            </thead>
+            <tbody id="source-log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
