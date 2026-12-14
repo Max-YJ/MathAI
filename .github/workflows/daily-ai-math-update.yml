@@ -1,0 +1,37 @@
+name: Daily AI for Math News & Progress Update
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (08:00 Asia/Shanghai UTC+8)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run timeout-protected AI for Math collector
+        run: python3 web/ai-math-tracker/collector.py
+
+      - name: Commit and push updated feed if changed
+        run: |
+          if git diff --quiet web/ai-math-tracker/data/feed.json; then
+            echo "No new items found today."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web/ai-math-tracker/data/feed.json
+            git commit -m "chore(ai-math-tracker): daily automated feed update ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
