@@ -1,32 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>MathAI · 互动数学课堂</title>
-  <link rel="stylesheet" href="classroom/studio.css">
-</head>
-<body>
-  <header><div class="wrap bar">
-    <button class="brand" data-act="class" aria-label="MathAI 互动课堂">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#769aff" d="M1 32 13 7l7 13-6 12Z"/><path fill="#294bea" d="m13 7 13 25H14L8 19Z"/><path fill="#5074ff" d="M14 32 27 7l12 25H28l-1-4-2 4Z"/><path fill="#233bc4" d="m27 7 1 25-6-14Z"/></svg>
-      Math<span>AI</span>
-    </button>
-    <nav aria-label="主导航" id="nav"></nav>
-    <div class="tools">
-      <button data-act="notes" aria-label="我的笔记" title="我的笔记"><i data-icon="notes"></i><span>我的笔记</span></button>
-      <button data-act="theme" class="icon" id="theme"></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MathAI · 互动数学课堂</title>
+    <link rel="stylesheet" href="classroom/studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-act="class" aria-label="MathAI 互动课堂">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#769aff" d="M1 32 13 7l7 13-6 12Z" />
+            <path fill="#294bea" d="m13 7 13 25H14L8 19Z" />
+            <path fill="#5074ff" d="M14 32 27 7l12 25H28l-1-4-2 4Z" />
+            <path fill="#233bc4" d="m27 7 1 25-6-14Z" />
+          </svg>
+          Math<span>AI</span>
+        </button>
+        <nav aria-label="主导航" id="nav"></nav>
+        <div class="tools">
+          <button data-act="notes" aria-label="我的笔记" title="我的笔记">
+            <i data-icon="notes"></i><span>我的笔记</span>
+          </button>
+          <button data-act="theme" class="icon" id="theme"></button>
+        </div>
+      </div>
+    </header>
+    <div class="wrap layout">
+      <aside id="path" aria-label="学习路径"></aside>
+      <main id="page" tabindex="-1"></main>
     </div>
-  </div></header>
-  <div class="wrap layout">
-    <aside id="path" aria-label="学习路径"></aside>
-    <main id="page" tabindex="-1"></main>
-  </div>
-  <dialog id="modal"></dialog>
-  <noscript>请开启浏览器的 JavaScript 以使用图解和练习。</noscript>
-  <script src="classroom/lessons.js"></script>
-  <script src="classroom/figures.js"></script>
-  <script src="classroom/studio.js"></script>
-</body>
+    <dialog id="modal"></dialog>
+    <noscript>请开启浏览器的 JavaScript 以使用图解和练习。</noscript>
+    <script src="classroom/lessons.js"></script>
+    <script src="classroom/figures.js"></script>
+    <script src="classroom/art.js"></script>
+    <script src="classroom/studio.js"></script>
+  </body>
 </html>
